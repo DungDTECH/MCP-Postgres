@@ -1,0 +1,23 @@
+# FastAPI và dependencies
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# LangChain và OpenAI - Stable compatible versions
+langchain==0.2.17
+langchain-openai==0.1.25
+langchain-community==0.2.19
+
+# Database drivers (uncomment theo database bạn dùng)
+# PostgreSQL
+psycopg2-binary==2.9.9
+# MySQL
+# pymysql==1.1.0
+# SQLite (built-in Python)
+# MS SQL Server
+# pyodbc==5.0.1
+
+# Other dependencies
+python-dotenv==1.0.0
+sqlalchemy==2.0.25

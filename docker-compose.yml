@@ -1,0 +1,30 @@
+
+
+services:
+  # SQL Agent API
+  sql-agent-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sql-agent-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+    volumes:
+      - ./:/app
+    restart: unless-stopped
+    # Sử dụng host network để kết nối với PostgreSQL container khác
+    # Hoặc join vào network của PostgreSQL container đã có
+    networks:
+      - chatbot-ai-service_default
+    # Nếu PostgreSQL ở network khác, uncomment và sửa tên network:
+    # networks:
+    #   - your_postgres_network
+  
+networks:
+  chatbot-ai-service_default:
+    external: true
